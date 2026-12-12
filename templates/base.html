@@ -2,8 +2,11 @@
 <html lang="{% block html_lang %}{{ DEFAULT_LANG }}{% endblock html_lang %}">
 
 <head>
-        <link rel="stylesheet" type="text/css" href="../static/css/main.css" />
         <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#f5f4f0" />
+        <link rel="icon" type="image/png" href="{{ site.url }}static/images/site-icon.png" />
+        <link rel="stylesheet" type="text/css" href="{{ site.url }}static/css/main.css" />
         {% block head %}
         <title>{% block title %}{{ site.sitename }}{% endblock title %}</title>
         {% endblock head %}

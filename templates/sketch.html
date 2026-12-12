@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block head %}
+<title>{{ sketch.name | title | unkebab }} · {{ site.sitename }}</title>
 <link rel="stylesheet" type="text/css" href="../static/css/sketch.css" />
 {% endblock %}
 
@@ -11,25 +12,28 @@
 
 <div class="form-container">
     <div class="home-link">
-        <a href="/"> < Go back home </a>
+        <a href="{{ site.url }}">← Sketches</a>
     </div>
-    <h3>{{sketch.name | title | unkebab}}</h3>
-        {{ form }}
+    <div class="sidebar-content">
+        <h1 class="sketch-title">{{ sketch.name | title | unkebab }}</h1>
 
-        <button type="button" onclick="ginpar_save();">
-            <u>S</u>ave
-        </button>
+        <details class="sidebar-disclosure description-disclosure" open>
+            <summary>Description</summary>
+            <p>{{ sketch.data.description }}</p>
+        </details>
+
+        <details class="sidebar-disclosure controls-disclosure" open>
+            <summary>Controls</summary>
+            {{ form }}
+        </details>
+    </div>
+
+    <div class="sketch-actions">
+        <button class="save-button" type="button" onclick="ginpar_save();">Save</button>
         {% if sketch.data.global_seed -%}
-        <button type="button" onclick="ginpar_newRandomSeeds(); ginpar_resetDraw(); ">
-            <u>N</u>ew Seeds
-        </button>
+        <button class="seed-button" type="button" onclick="ginpar_newRandomSeeds(); ginpar_resetDraw(); ">New Seeds</button>
         {%- endif %}
-        <hr>
-        <div class="footer">
-            <p>Interactive sketch generated with the assistance of <a
-                    href="https://github.com/davidomarf/ginpar">Ginpar</a>.
-            </p>
-        </div>
+    </div>
 </div>
 
 {% endblock %}
@@ -42,4 +46,5 @@
 {%- endfor %}
 
     <script language="javascript" type="text/javascript" src="./sketch.js" defer></script>
+    <script language="javascript" type="text/javascript" src="../static/js/seed-url.js" defer></script>
 {% endblock scripts %}
