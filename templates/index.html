@@ -1,40 +1,72 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="container">
-    <h1> {{ site.sitename }}</h1>
-    <p>{{ site.description }}</p>
-    <div class="sketches-list">
-        {% for s in sketches %}
-        <li> 
-            <span class = "sketch-date"> {{ s["data"]["date"] }} | </span> 
-            <a href="{{ s.name }}" style="font-weight: bold;"> {{ s.name | unkebab | title }} </a>
-        </li>
-        {% endfor %}
+<header class="site-header">
+    <a class="brand" href="{{ site.url }}" aria-label="{{ site.sitename }} home">
+        <img src="{{ site.url }}static/images/site-icon.png" alt="" />
+        <h1>{{ site.sitename }}</h1>
+    </a>
+</header>
+
+<main>
+    <section class="hero" aria-label="Featured artwork">
+        <figure class="hero-art">
+            <img src="{{ site.url }}static/images/hero-trivoid.png" alt="A field of small orange and red triangles on a deep blue background" />
+            <figcaption>Trivoid · 2019</figcaption>
+        </figure>
+    </section>
+
+    <div class="section-tabs" role="tablist" aria-label="Portfolio sections">
+        <button class="site-tab" id="tab-sketches" type="button" role="tab" aria-controls="panel-sketches" aria-selected="true" tabindex="0">Sketches</button>
+        <button class="site-tab" id="tab-about" type="button" role="tab" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
     </div>
-</div>
 
-<div class="container footer">
-    <hr style="height: 2px;
-    color: #BBBBBB;
-    background-color: #BBBBBB;
-    border: none;">
-    <p> 
-    {% if site.links is defined %}
-        {% for link in site.links -%}
-            {% for title, url in link.items() -%}
-                <span class="social-link">
-                    <a href= "{{ url }}" target="_blank">{{ title }}</a>
-                </span>
+    <section class="sketches-section tab-panel" id="panel-sketches" role="tabpanel" aria-labelledby="tab-sketches" tabindex="0">
+        <ol class="sketches-list">
+            {% for s in sketches %}
+            <li class="sketch-item">
+                {% set sketch_date = s["data"]["date"] %}
+                <a href="{{ site.url }}{{ s.name }}">
+                    <span class="sketch-name">{{ s.name | unkebab | title }}</span>
+                    <time class="sketch-date" datetime="{{ sketch_date.isoformat() }}">{{ sketch_date.strftime("%Y/%m") }}</time>
+                </a>
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <section class="about-section tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
+        <div class="about-grid">
+            <section class="about-column" aria-labelledby="about-process">
+                <h2 id="about-process">The Process</h2>
+                {% set about_text = site.about or site.description %}
+                {% for paragraph in about_text.split('\n\n') %}
+                <p>{{ paragraph | trim }}</p>
+                {% endfor %}
+            </section>
+
+            <section class="about-column" aria-labelledby="about-no-ai">
+                <h2 id="about-no-ai">No AI</h2>
+                <p>The images shown here are generative art. By “generative,” I mean the result of a human describing and implementing a behavior that produces an image. I think of art as the process of making something I find beautiful or aesthetically pleasing, and that I consider art in its own right. The art is in the process.</p>
+                <p>LLMs have been, and will be, used for proofreading and grammar fixes only.</p>
+            </section>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <span>© {{ site.author }}</span>
+    <div class="footer-links">
+        {% if site.links is defined %}
+            {% for link in site.links -%}
+                {% for title, url in link.items() -%}
+                    <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ title }}</a>
+                {%- endfor %}
             {%- endfor %}
-        {%- endfor %}
-    </p>
-    <p>    
-    {% endif %}
-    2019 &middot; <a href="{{ site.author_url }}">{{ site.author }}</a>
-    <br>
-    Interactive sketches generated with
-    <a href="https://github.com/davidomarf/ginpar/">Ginpar</a>.
-    </p>
-</div>
-
+        {% endif %}
+    </div>
+</footer>
 {% endblock %}
+
+{% block scripts %}
+<script src="{{ site.url }}static/js/section-tabs.js" defer></script>
+{% endblock scripts %}
